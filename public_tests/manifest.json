@@ -1,4 +1,19 @@
 {
-  "updatedAt": null,
-  "tests": []
+  "updatedAt": "2026-12-15T19:03:52.754Z",
+  "tests": [
+    {
+      "id": "test_1797361352836_5uufo",
+      "subject": "История_Азербайджана_250_с_ответами",
+      "title": "История_Азербайджана_250_с_ответами",
+      "type": "closed",
+      "closedVariant": "mixed",
+      "openVariant": null,
+      "pointsPerQuestion": 1,
+      "questionsPerTicket": 5,
+      "questionCount": 250,
+      "ticketCount": 0,
+      "createdAt": "2026-12-15T19:02:32.836Z",
+      "updatedAt": "2026-12-15T19:02:32.836Z"
+    }
+  ]
 }
