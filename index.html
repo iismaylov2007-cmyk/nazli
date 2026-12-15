@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExamPrep — Платформа подготовки к экзаменам</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+  <!-- Опциональный JSZip с CDN (при отсутствии сети автоматически работает встроенный распаковщик DOCX) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+</head>
+<body>
+  <!-- Верхняя навигационная панель -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand" id="brandHomeBtn" role="button" tabindex="0" title="На главную">
+        <div class="brand-icon">🎓</div>
+        <div class="brand-text">
+          <span class="brand-title">ExamPrep</span>
+          <span class="brand-subtitle">Тесты и устные билеты с ИИ</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="mode-switcher" role="tablist" aria-label="Режим работы">
+          <button type="button" class="mode-btn active" id="btnViewerMode">
+            <span>📖</span> Режим просмотра
+          </button>
+          <button type="button" class="mode-btn" id="btnCreatorMode">
+            <span>🛠️</span> Режим создателя
+          </button>
+        </div>
+
+        <button type="button" class="icon-btn" id="btnThemeToggle" title="Переключить тему">
+          🌙
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Основной контент -->
+  <main class="container main-content" id="appRoot">
+    <div class="loading-state">
+      <div class="spinner"></div>
+      <p>Загрузка базы предметов и тестов...</p>
+    </div>
+  </main>
+
+  <!-- Модальное окно ввода пароля для режима создателя -->
+  <div class="modal-backdrop hidden" id="passwordModal">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="pwdModalTitle">
+      <div class="modal-header">
+        <h3 id="pwdModalTitle">🔒 Вход в режим создателя</h3>
+        <button type="button" class="modal-close" id="closePasswordModal" aria-label="Закрыть">✕</button>
+      </div>
+      <form id="passwordForm" class="modal-body">
+        <p class="muted-text">Введите пароль создателя для добавления и редактирования тестов:</p>
+        <div class="form-group">
+          <input
+            type="password"
+            id="creatorPasswordInput"
+            class="input-control"
+            placeholder="Введите пароль..."
+            autocomplete="current-password"
+            required
+          />
+          <div class="form-error hidden" id="passwordErrorMsg">Неверный пароль. Попробуйте ещё раз.</div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancelPasswordBtn">Отмена</button>
+          <button type="submit" class="btn btn-primary">Войти</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Модальное окно увеличения картинки вопроса -->
+  <div class="modal-backdrop hidden" id="imageZoomModal">
+    <div class="image-zoom-container">
+      <button type="button" class="image-zoom-close" id="closeImageZoomBtn" aria-label="Закрыть">✕</button>
+      <img id="zoomedImageEl" src="" alt="Изображение к вопросу" />
+    </div>
+  </div>
+
+  <!-- Всплывающие уведомления -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="./js/db.js" defer></script>
+  <script src="./js/rich-editor.js" defer></script>
+  <script src="./js/docx-parser.js" defer></script>
+  <script src="./js/ai-grader.js" defer></script>
+  <script src="./js/app.js" defer></script>
+</body>
+</html>
